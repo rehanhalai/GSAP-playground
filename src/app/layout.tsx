@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
 import "./globals.css";
+import localFont from "next/font/local";
 
-const montserrat = Montserrat({
-  display: "swap", // 'swap' ensures fallback font is used while Montserrat loads
-  variable: "--font-montserrat", // Optional: Define a CSS variable
+const montserrat = localFont({
+  src: [
+    {
+      path: "../../public/fonts/montserrat-300.woff2",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/montserrat-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-montserrat",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
